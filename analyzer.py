@@ -10,13 +10,15 @@ def extract_skills(text):
 
     return found_skills
 
-def calculate_score(skills):
-    score = len(skills) * 10
-    
-    if score > 100:
-        score = 100
-        
-    return score
+def calculate_score(resume_skills, job_desc_skills):
+    matched = set(resume_skills) & set(job_desc_skills)
+    total = set(job_desc_skills)
+
+    if len(total) == 0:
+        return 0
+
+    score = (len(matched) / len(total)) * 100
+    return round(score, 2)
 
 def find_missing_skills(found_skills):
     from skills import skills_list

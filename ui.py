@@ -7,7 +7,7 @@ st.title("📄 AI Resume Analyzer")
 uploaded_file = st.file_uploader("Upload your Resume (PDF)", type=["pdf"])
 
 job_desc = st.text_area("Enter Job Description")
-
+job_skills = extract_skills(job_desc)
 if uploaded_file is not None:
     with open("temp.pdf", "wb") as f:
         f.write(uploaded_file.read())
@@ -19,11 +19,11 @@ if uploaded_file is not None:
     st.write(skills)
 
     st.subheader("📊 Resume Score")
-    score = calculate_score(skills)
+    score = calculate_score(skills, job_skills)
     st.write(f"{score} / 100")
 
     st.subheader("❌ Missing Skills")
-    missing = find_missing_skills(skills)
+    missing = list(set(job_skills) - set(skills))
     st.write(missing)
 
     if job_desc:
